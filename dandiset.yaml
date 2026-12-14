@@ -28,8 +28,8 @@ assetsSummary:
   variableMeasured: []
 citation: Pagan, Marino; Tang, Vincent D.; Aoi, Mikio C.; Pillow, Jonathan W.; Mante,
   Valerio; Sussillo, David; Brody, Carlos D. (2026) Individual variability of neural
-  computations underlying flexible decisions (Version draft) [Data set]. DANDI Archive.
-  https://dandiarchive.org/dandiset/001550/draft
+  computations underlying flexible decisions (Version 0.261214.1353) [Data set]. DANDI
+  Archive. https://doi.org/10.48324/dandi.001550/0.261214.1353
 contributor:
 - affiliation:
   - identifier: https://ror.org/00hx57361
@@ -136,6 +136,7 @@ contributor:
   - dcite:Funder
   schemaKey: Organization
 dateCreated: '2025-08-15T10:58:21.468827+00:00'
+datePublished: '2026-12-14T13:53:35.601113+00:00'
 description: "In this study rats were trained to perform a task requiring context-dependent
   selection and accumulation of sensory evidence. The task was performed in a behavioural
   box consisting of three straight walls and one curved wall with three nose ports.
@@ -168,16 +169,29 @@ description: "In this study rats were trained to perform a task requiring contex
   when it would hold no values: HistorySection_hit_history when every trial is a violation
   (HistorySection_result_history gives the outcome of every trial), and a pulse-time
   column when no trial has pulses of that type."
+doi: 10.48324/dandi.001550/0.261214.1353
 ethicsApproval: []
-id: DANDI:001550/draft
+id: DANDI:001550/0.261214.1353
 identifier: DANDI:001550
 keywords:
 - context-dependent decision-making
 license:
 - spdx:CC-BY-4.0
 manifestLocation:
-- https://api.dandiarchive.org/api/dandisets/001550/versions/draft/assets/
+- https://dandiarchive.s3.amazonaws.com/dandisets/001550/0.261214.1353/assets.yaml
 name: Individual variability of neural computations underlying flexible decisions
+publishedBy:
+  endDate: '2026-12-14T13:53:35.601113+00:00'
+  id: urn:uuid:da4a98bd-59be-479d-82a9-a72bc7a91b12
+  name: DANDI publish
+  schemaKey: PublishActivity
+  startDate: '2026-12-14T13:53:35.601113+00:00'
+  wasAssociatedWith:
+  - id: urn:uuid:743445e8-c2dd-4ee0-a795-d93c271429e2
+    identifier: RRID:SCR_017571
+    name: DANDI API
+    schemaKey: Software
+    version: 0.1.0
 relatedResource:
 - identifier: doi:10.1038/s41586-024-08433-6
   name: Individual variability of neural computations underlying flexible decisions
@@ -204,9 +218,38 @@ relatedResource:
   resourceType: dcite:ComputationalNotebook
   schemaKey: Resource
   url: https://github.com/dandi/example-notebooks/tree/master/001550/PaganLab
+releaseNotes: "This version replaces every file of version 0.260916.0811 with a re-converted
+  one. It corrects errors in the previous files, adds two sessions and removes a duplicate.
+  Trial counts, trial times and trial outcomes are unchanged in the sessions that
+  were already present.\n\nCorrections:\n- The optogenetic stimulation wavelength
+  is 450 nm in the device model and in every optogenetic epoch (237 files). It was
+  previously given as 473 nm.\n- In the events and actions tables, each row now describes
+  itself. An events row is one stay in a port (value \"in\", timestamp at poke in,
+  duration until poke out), and an actions row is one output (value \"on\", timestamp
+  at onset, duration until offset). Previously the value of every row was taken from
+  the state at the start of the trial.\n- Only the 45 task arguments that are per-trial
+  in every source file are stored as trial columns. In 714 files, session-level values
+  whose length happened to equal the trial count had been stored as trial columns,
+  and three block-wise history columns were one trial out of step with the trials.\n
+  - HistorySection_gammadir_history and HistorySection_gammafreq_history are stored
+  as float64 in every session. Some files stored them as unsigned or 16-bit integers.\n
+  - In sessions with a single trial, the history arrays are stored as trial columns.\n
+  - The laser columns and the frequency columns of the trials table have descriptions.\n
+  \nSessions:\n- Added sub-P189_ses-TaskSwitch6-210516a, with 31 of its 33 trials.
+  Two trials with corrupted state machine timestamps are left out, and the file's
+  notes say so.\n- Added sub-P013_ses-TaskSwitch3-151113a, which had failed to convert
+  before.\n- Removed sub-P100_ses-TaskSwitch4repeat-190409a, a byte-identical copy
+  of the TaskSwitch4 session of the same day, which is kept.\n\nA trial column is
+  left out of a session when all of its values would be missing, for example hit_history
+  in a session where every trial is a violation, or a pulse column in a session with
+  no pulses of that type. The column descriptions say so, and result_history gives
+  the outcome in every session.\n\nNot changed in this version: the dataset holds
+  behavior only, without the electrophysiology of the paper, and the dates of birth
+  are as provided by the lab and are being confirmed.\n\nThe conversion code is at
+  https://github.com/catalystneuro/pagan-lab-to-nwb/pull/29"
 repository: https://dandiarchive.org
 schemaKey: Dandiset
 schemaVersion: 0.6.10
-url: https://dandiarchive.org/dandiset/001550/draft
-version: draft
+url: https://dandiarchive.org/dandiset/001550/0.261214.1353
+version: 0.261214.1353
 wasGeneratedBy: []
